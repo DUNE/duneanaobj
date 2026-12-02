@@ -1,4 +1,4 @@
-name: Standalone build
+name: Build & test
 
 on:
   push:
