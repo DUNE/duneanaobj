@@ -1,0 +1,50 @@
+name: Standalone build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: rootproject/root:latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: |
+          unset UPS_DIR
+          cmake -S . -B "$RUNNER_TEMP/duneanaobj-build" \
+            -DSKIP_CET=ON \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_STANDARD="$(root-config --cxxstandard)" \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/duneanaobj-install"
+
+      - name: Build
+        run: cmake --build "$RUNNER_TEMP/duneanaobj-build" --parallel 2
+
+      - name: Install
+        run: cmake --install "$RUNNER_TEMP/duneanaobj-build"
+
+      - name: Configure downstream consumer
+        run: |
+          cmake -S tests/consumer -B "$RUNNER_TEMP/consumer-build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_STANDARD="$(root-config --cxxstandard)" \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/duneanaobj-install"
+
+      - name: Build downstream consumer
+        run: cmake --build "$RUNNER_TEMP/consumer-build" --parallel 2
+
+      - name: Run downstream consumer
+        run: ctest --test-dir "$RUNNER_TEMP/consumer-build" --output-on-failure --no-tests=error
