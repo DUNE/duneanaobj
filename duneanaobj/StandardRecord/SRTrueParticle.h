@@ -34,8 +34,8 @@ namespace caf
       TrueParticleID  ancestor_id;      ///< The primary particle this particle descended from, if relevant
 
       SRLorentzVector p;                ///< Momentum at generation point [GeV/c]
-      SRVector3D      start_pos;        ///< Particle generation position [cm]
-      SRVector3D      end_pos;          ///< Particle end position (decay, interaction, stop) [cm]
+      SRVector3D      start;            ///< Particle generation position [cm]
+      SRVector3D      end;              ///< Particle end position (decay, interaction, stop) [cm]
 
       int parent               = -1;       ///< GEANT4 trackID of parent particle from this particle
       std::vector<unsigned int> daughters; ///< GEANT4 trackIDs of daughter particles from this particle
