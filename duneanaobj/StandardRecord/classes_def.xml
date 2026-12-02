@@ -79,7 +79,7 @@
    <version ClassVersion="10" checksum="1911225621"/>
   </class>
 
-  <class name="caf::SRInteraction" ClassVersion="14">
+  <class name="caf::SRRecoInteraction" ClassVersion="14">
    <version ClassVersion="14" checksum="2947749199"/>
    <version ClassVersion="13" checksum="2923159878"/>
    <version ClassVersion="12" checksum="2000195876"/>

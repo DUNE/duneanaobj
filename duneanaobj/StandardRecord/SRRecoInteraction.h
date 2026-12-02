@@ -1,10 +1,10 @@
 ////////////////////////////////////////////////////////////////////////
-/// \file    SRInteraction.h
+/// \file    SRRecoInteraction.h
 /// \brief   Reconstructed top-level particle interaction
 /// \author  J. Wolcott <jwolcott@fnal.gov>
 
-#ifndef DUNEANAOBJ_SRINTERACTION_H
-#define DUNEANAOBJ_SRINTERACTION_H
+#ifndef DUNEANAOBJ_SRRECOINTERACTION_H
+#define DUNEANAOBJ_SRRECOINTERACTION_H
 
 #include "duneanaobj/StandardRecord/SRDirectionBranch.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoEnergyBranch.h"
@@ -15,7 +15,7 @@ namespace caf
 {
 
   /// Top-level particle interaction.  (Usually neutrinos, but cosmics, etc. can live here too)
-  class SRInteraction
+  class SRRecoInteraction
   {
     public:
       long int id = -1;
@@ -55,4 +55,4 @@ namespace caf
 
 } // caf
 
-#endif //DUNEANAOBJ_SRINTERACTION_H
+#endif //DUNEANAOBJ_SRRECOINTERACTION_H

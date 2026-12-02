@@ -104,9 +104,9 @@ namespace caf
     
       enum PartType { kUnknown, kPrimary, kPrimaryBeforeFSI, kSecondary };
 
-      int      ixn  = -1;       ///< Index of SRInteraction in the SRTruthBranch
+      int      ixn  = -1;       ///< Index of SRTrueInteraction in the SRTruthBranch
       PartType type = kUnknown; ///< Which of the particle collections this particle lives in
-      int      part = -1;       ///< Index of SRParticle in the SRInteraction
+      int      part = -1;       ///< Index of SRTrueParticle in the SRTrueInteraction
   };
   
   class FlashMatch
@@ -138,9 +138,9 @@ namespace caf
         kSandreco
       };
 
-    int ixn = -1;                                                               ///< Index of SRInteraction in the SRInteractionBranch
+    int ixn = -1;                                                               ///< Index of SRRecoInteraction in the SRInteractionBranch
     SRRecoParticleCollectionType type = SRRecoParticleCollectionType::kUnknown; ///< Which of the SRRecoParticle collections in SRRecoParticlesBranch this particle lives in
-    int ipart = -1;                                                             ///< Index of SRRecoParticle in the specified SRRecoParticlesBranch collection of the SRInteraction
+    int ipart = -1;                                                             ///< Index of SRRecoParticle in the specified SRRecoParticlesBranch collection of the SRRecoInteraction
 
     inline operator bool() const { return !(type == SRRecoParticleCollectionType::kUnknown || ixn < 0 || ipart < 0); }; ///< Returns true if this is a valid ID (i.e. not default/invalid values)
   };
@@ -190,9 +190,9 @@ namespace caf
           kGArEcalCluster      = 24
       };
 
-    int      ixn   = -1;                                                 ///< Index of SRInteraction in the SRInteractionBranch
+    int      ixn   = -1;                                                 ///< Index of SRRecoInteraction in the SRInteractionBranch
     SRRecoBaseCollectionType type = SRRecoBaseCollectionType::kUnknown;  ///< Which of the low-level reco objects collections this object lives in
-    int      irecoobj = -1;                                              ///< Index of SRRecoObjBase in the specified reco objects collection of the SRInteraction 
+    int      irecoobj = -1;                                              ///< Index of SRRecoObjBase in the specified reco objects collection of the SRRecoInteraction
 
     inline operator bool() const { return !(type == SRRecoBaseCollectionType::kUnknown || ixn < 0 || irecoobj < 0); }; ///< Returns true if this is a valid ID (i.e. not default/invalid values)
   };

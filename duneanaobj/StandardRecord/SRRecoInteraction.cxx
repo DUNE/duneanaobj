@@ -1,8 +1,8 @@
-#include "duneanaobj/StandardRecord/SRInteraction.h"
+#include "duneanaobj/StandardRecord/SRRecoInteraction.h"
 
 namespace caf
 {
-    bool SRInteraction::contained() const
+    bool SRRecoInteraction::contained() const
     {
         for (const auto& p : part.dlp) {
             if (!p.contained) {

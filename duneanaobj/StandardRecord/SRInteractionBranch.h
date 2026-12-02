@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////
-/// \file    SRInteraction.h
+/// \file    SRInteractionBranch.h
 /// \brief   Reconstructed (top-level) particle interactions
 /// \author  J. Wolcott <jwolcott@fnal.gov>
 
@@ -8,7 +8,7 @@
 
 #include <vector>
 
-#include "duneanaobj/StandardRecord/SRInteraction.h"
+#include "duneanaobj/StandardRecord/SRRecoInteraction.h"
 
 namespace caf
 {
@@ -16,13 +16,13 @@ namespace caf
   {
     public:
 
-      std::vector<SRInteraction> dlp;       ///< Interactions from Deep Learn Physics machine learning reconstruction
+      std::vector<SRRecoInteraction> dlp;       ///< Interactions from Deep Learn Physics machine learning reconstruction
       std::size_t ndlp;
 
-      std::vector<SRInteraction> pandora;   ///< Interactions from Pandora reconstruction
+      std::vector<SRRecoInteraction> pandora;   ///< Interactions from Pandora reconstruction
       std::size_t npandora;
 
-      std::vector<SRInteraction> sandreco;   ///< Interactions from sadreco reconstruction
+      std::vector<SRRecoInteraction> sandreco;   ///< Interactions from sadreco reconstruction
       std::size_t nsandreco;
   };
 }
