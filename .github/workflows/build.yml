@@ -12,8 +12,16 @@ permissions:
 
 jobs:
   build:
+    name: ROOT ${{ matrix.root }}
     runs-on: ubuntu-latest
-    container: rootproject/root:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root:
+          - latest
+          - 6.36.00-ubuntu25.04
+          - 6.30.02-alma9
+    container: rootproject/root:${{ matrix.root }}
     timeout-minutes: 20
     defaults:
       run:
@@ -36,15 +44,15 @@ jobs:
       - name: Install
         run: cmake --install "$RUNNER_TEMP/duneanaobj-build"
 
-      - name: Configure downstream consumer
+      - name: Configure CAF tests
         run: |
-          cmake -S tests/consumer -B "$RUNNER_TEMP/consumer-build" \
+          cmake -S tests -B "$RUNNER_TEMP/tests-build" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_CXX_STANDARD="$(root-config --cxxstandard)" \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/duneanaobj-install"
 
-      - name: Build downstream consumer
-        run: cmake --build "$RUNNER_TEMP/consumer-build" --parallel 2
+      - name: Build CAF tests
+        run: cmake --build "$RUNNER_TEMP/tests-build" --parallel 2
 
-      - name: Run downstream consumer
-        run: ctest --test-dir "$RUNNER_TEMP/consumer-build" --output-on-failure --no-tests=error
+      - name: Run CAF round-trip tests
+        run: ctest --test-dir "$RUNNER_TEMP/tests-build" --output-on-failure --no-tests=error
