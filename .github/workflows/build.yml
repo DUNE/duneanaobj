@@ -1,0 +1,59 @@
+name: Build & test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ROOT ${{ matrix.root }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - root: v6.30.04 (alma9)
+            container: picker24/root_v6_30_04:alma9
+          - root: latest
+            container: rootproject/root:latest
+          - root: 6.36.00 (ubuntu25.04)
+            container: rootproject/root:6.36.00-ubuntu25.04
+    container: ${{ matrix.container }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: |
+          unset UPS_DIR
+          cmake -S . -B "$RUNNER_TEMP/duneanaobj-build" \
+            -DSKIP_CET=ON \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/duneanaobj-install"
+
+      - name: Build
+        run: cmake --build "$RUNNER_TEMP/duneanaobj-build" --parallel 2
+
+      - name: Install
+        run: cmake --install "$RUNNER_TEMP/duneanaobj-build"
+
+      - name: Configure CAF tests
+        run: |
+          cmake -S tests -B "$RUNNER_TEMP/tests-build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/duneanaobj-install"
+
+      - name: Build CAF tests
+        run: cmake --build "$RUNNER_TEMP/tests-build" --parallel 2
+
+      - name: Run CAF round-trip tests
+        run: ctest --test-dir "$RUNNER_TEMP/tests-build" --output-on-failure --no-tests=error
