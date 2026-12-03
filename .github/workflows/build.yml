@@ -18,10 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         root:
-          - latest
-          - 6.36.00-ubuntu25.04
-          - 6.30.02-alma9
-    container: rootproject/root:${{ matrix.root }}
+          - v6_30_04
+    container: picker24/root_${{ matrix.root }}:alma9
     timeout-minutes: 20
     defaults:
       run:
@@ -35,7 +33,6 @@ jobs:
           cmake -S . -B "$RUNNER_TEMP/duneanaobj-build" \
             -DSKIP_CET=ON \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_CXX_STANDARD="$(root-config --cxxstandard)" \
             -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/duneanaobj-install"
 
       - name: Build
@@ -48,7 +45,6 @@ jobs:
         run: |
           cmake -S tests -B "$RUNNER_TEMP/tests-build" \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_CXX_STANDARD="$(root-config --cxxstandard)" \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/duneanaobj-install"
 
       - name: Build CAF tests
