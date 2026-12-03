@@ -54,6 +54,10 @@ else()
       PUBLIC duneanaobj::rootlibs
     )
 
+    target_link_options(StandardRecord INTERFACE
+      $<$<PLATFORM_ID:Linux>:LINKER:--no-as-needed>
+    )
+
     # attach relevant header files to target, which get installed to
     #   include/duneanaobj/StandardRecord/ at the target install step below
     file( GLOB headers_files *.h )

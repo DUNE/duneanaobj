@@ -17,9 +17,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        root:
-          - v6_30_04
-    container: picker24/root_${{ matrix.root }}:alma9
+        include:
+          - root: v6_30_04
+            container: picker24/root_v6_30_04:alma9
+          - root: latest
+            container: rootproject/root:latest
+    container: ${{ matrix.container }}
     timeout-minutes: 20
     defaults:
       run:
