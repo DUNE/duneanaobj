@@ -1,3 +1,6 @@
+# CMake project for CI tests
+# Written as a standalone project to emulate an external project, e.g. CAF Maker, using duneanaobj as a dependency
+
 cmake_minimum_required(VERSION 3.20)
 project(duneanaobj_tests LANGUAGES CXX)
 

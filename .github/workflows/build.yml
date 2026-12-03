@@ -18,10 +18,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - root: v6_30_04
+          - root: v6.30.04 (alma9)
             container: picker24/root_v6_30_04:alma9
           - root: latest
             container: rootproject/root:latest
+          - root: 6.36.00 (ubuntu25.04)
+            container: rootproject/root:6.36.00-ubuntu25.04
     container: ${{ matrix.container }}
     timeout-minutes: 20
     defaults:
