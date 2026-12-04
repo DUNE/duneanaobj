@@ -30,7 +30,7 @@ namespace caf
       SRVector3D vtx;
 
       /// Reconstructed time of the interaction (if any)
-      float time = 0;
+      float time = NaN;
 
       /// Selected parent particle direction; components are NaN if not set.
       /// When set, this must equal the estimate identified by dir_method.
