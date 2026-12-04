@@ -34,6 +34,7 @@ namespace caf
       };
 
       ParticleOrigin origin     = kUnknown; ///< Particle origin
+      bool      primary         = false; ///< Is this particle primary? Populate consistently with origin.
       int       pdg             = 0;     ///< Particle
       int       G4ID            = -1;    ///< ID of the particle (taken from GEANT4 -- -1 if this particle is not propogated by G4)
 
