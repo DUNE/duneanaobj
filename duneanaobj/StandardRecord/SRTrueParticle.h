@@ -6,10 +6,10 @@
 #ifndef DUNEANAOBJ_SRTRUEPARTICLE_H
 #define DUNEANAOBJ_SRTRUEPARTICLE_H
 
+#include <limits>
 #include <vector>
 
 #include "duneanaobj/StandardRecord/SREnums.h"
-#include "duneanaobj/StandardRecord/SRLorentzVector.h"
 #include "duneanaobj/StandardRecord/SRVector3D.h"
 
 namespace caf
@@ -42,7 +42,8 @@ namespace caf
 
       TrueParticleID  ancestor_id;      ///< The primary particle this particle descended from, if relevant
 
-      SRLorentzVector p;                ///< Momentum at generation point [GeV/c]
+      float           E = NaN;          ///< Total energy at generation point [GeV]
+      SRVector3D      p;                ///< Momentum at generation point [GeV/c]
       SRVector3D      start;            ///< Particle generation position [cm]
       SRVector3D      end;              ///< Particle end position (decay, interaction, stop) [cm]
 
