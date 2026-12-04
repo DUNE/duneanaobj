@@ -96,6 +96,14 @@ namespace caf
     kDirPartMomSum    = 4  ///< SRDirectionBranch::part_mom_sum
   };
 
+  /// Method used for the selected reconstructed probe PDG code.
+  /// These codes are persisted in CAFs; do not renumber existing values.
+  enum PdgMethod : int
+  {
+    kUnknownPdgMethod = 0,
+    kPdgCVN           = 1  ///< Based on SRNeutrinoHypothesisBranch::cvn scores
+  };
+
   /// \brief Neutrino interaction categories.
   /// Periodically synchronized to GENIE (last update: GENIE 3.04.00) to avoid confusion
   /// (but we don't want a GENIE dependency for the StandardRecord so we maintain our own copy here).

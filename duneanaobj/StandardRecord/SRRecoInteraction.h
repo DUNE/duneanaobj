@@ -42,8 +42,14 @@ namespace caf
       /// Available estimates of the parent particle direction.
       SRDirectionBranch dir_estimates;
 
-      /// Hypotheses for this interaction's neutrino identity
-      SRNeutrinoHypothesisBranch nuhyp;
+      /// Selected probe PDG code, or 0 if no estimate was selected.
+      int pdg = 0;
+
+      /// Method corresponding to pdg; kUnknownPdgMethod means no estimate was selected.
+      PdgMethod pdg_method = PdgMethod::kUnknownPdgMethod;
+
+      /// Available neutrino identity and other classification scores.
+      SRNeutrinoHypothesisBranch pdg_estimates;
 
       /// Selected neutrino energy [GeV], or NaN if no estimate was selected.
       /// When set, this must equal the estimate identified by Enu_method.
