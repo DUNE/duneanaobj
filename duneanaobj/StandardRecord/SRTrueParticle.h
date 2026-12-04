@@ -47,11 +47,11 @@ namespace caf
       SRVector3D      start;            ///< Particle generation position [cm]
       SRVector3D      end;              ///< Particle end position (decay, interaction, stop) [cm]
 
-      int parent               = -1;       ///< GEANT4 trackID of parent particle from this particle
-      std::vector<unsigned int> daughters; ///< GEANT4 trackIDs of daughter particles from this particle
+      int parentG4ID = -1;                    ///< GEANT4 trackID of the parent particle
+      std::vector<unsigned int> childrenG4ID; ///< GEANT4 trackIDs of child particles
 
-      TrueParticleID parentID;                   ///< SR index reference to parent particle; unset if primary or not found
-      std::vector<TrueParticleID> daughtersID;   ///< SR index references to daughter particles
+      TrueParticleID parent;                ///< SR index reference to parent particle; unset if primary or not found
+      std::vector<TrueParticleID> children;  ///< SR index references to child particles
 
       /// @name GEANT4 process codes.
       ///   The "process" codes are defined here: https://geant4.kek.jp/Reference/11.1.1/G4ProcessType_8hh_source.html
