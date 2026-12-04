@@ -40,7 +40,7 @@ namespace caf
       long int  interaction_id  = -1;    ///< True interaction ID (edep-sim 'vertexID' for ND, or GENIe record number for FD) of the source of this particle
       double     time            = NaN;   ///< Generation time at true interaction vertex [ns]
 
-      TrueParticleID  ancestor_id;      ///< The primary particle this particle descended from, if relevant
+      int primary_parent = -1; ///< Index of the primary ancestor in the same interaction's part collection; -1 if unset
 
       float           E = NaN;          ///< Total energy at generation point [GeV]
       SRVector3D      p;                ///< Momentum at generation point [GeV/c]
