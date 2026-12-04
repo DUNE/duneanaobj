@@ -50,8 +50,8 @@ namespace caf
       int parentG4ID = -1;                    ///< GEANT4 trackID of the parent particle
       std::vector<unsigned int> childrenG4ID; ///< GEANT4 trackIDs of child particles
 
-      TrueParticleID parent;                ///< SR index reference to parent particle; unset if primary or not found
-      std::vector<TrueParticleID> children;  ///< SR index references to child particles
+      int parent = -1;                    ///< Index of parent in the same interaction's part collection; -1 if not stored
+      std::vector<unsigned int> children; ///< Indices of children in the same interaction's part collection
 
       /// @name GEANT4 process codes.
       ///   The "process" codes are defined here: https://geant4.kek.jp/Reference/11.1.1/G4ProcessType_8hh_source.html
