@@ -6,7 +6,10 @@
 #ifndef DUNEANAOBJ_SRRECOINTERACTION_H
 #define DUNEANAOBJ_SRRECOINTERACTION_H
 
+#include <limits>
+
 #include "duneanaobj/StandardRecord/SRDirectionBranch.h"
+#include "duneanaobj/StandardRecord/SREnums.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoEnergyBranch.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoHypothesisBranch.h"
 #include "duneanaobj/StandardRecord/SRRecoParticlesBranch.h"
@@ -17,6 +20,9 @@ namespace caf
   /// Top-level particle interaction.  (Usually neutrinos, but cosmics, etc. can live here too)
   class SRRecoInteraction
   {
+    private:
+      static constexpr float NaN = std::numeric_limits<float>::signaling_NaN();
+
     public:
       long int id = -1;
 
@@ -32,8 +38,15 @@ namespace caf
       /// Hypotheses for this interaction's neutrino identity
       SRNeutrinoHypothesisBranch nuhyp;
 
-      /// Hypotheses for this interaction's neutrino energy
-      SRNeutrinoEnergyBranch Enu;
+      /// Selected neutrino energy [GeV], or NaN if no estimate was selected.
+      /// When set, this must equal the estimate identified by Enu_method.
+      float Enu = NaN;
+
+      /// Method corresponding to Enu; kUnknownEnuMethod means no estimate was selected.
+      EnuMethod Enu_method = EnuMethod::kUnknownEnuMethod;
+
+      /// Available neutrino energy estimates and hadronic energy components.
+      SRNeutrinoEnergyBranch Enu_estimates;
 
       /// Collections of reconstructed particles
       SRRecoParticlesBranch part;

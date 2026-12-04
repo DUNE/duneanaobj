@@ -68,6 +68,23 @@ namespace caf
     kVisibleEnergy, ///< Computed from the number of photons collected with an appropriate calibration for the conversion 
   };
 
+  /// Method used for the selected reconstructed neutrino energy.
+  /// These codes are persisted in CAFs; do not renumber existing values.
+  enum EnuMethod : int
+  {
+    kUnknownEnuMethod = 0,
+    kCalo             = 1,
+    kLepCalo          = 2,
+    kMuRange          = 3,
+    kMuMCS            = 4,
+    kMuMCSLLHD        = 5,
+    kECalo            = 6,
+    kEHad             = 9,
+    kMuHad            = 10,
+    kRegCNN           = 7,
+    kPartEnergySum    = 8
+  };
+
   /// \brief Neutrino interaction categories.
   /// Periodically synchronized to GENIE (last update: GENIE 3.04.00) to avoid confusion
   /// (but we don't want a GENIE dependency for the StandardRecord so we maintain our own copy here).

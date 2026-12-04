@@ -70,7 +70,7 @@ namespace caf
        int   hitnuc   = 0;
        float removalE = NaN;        ///< energy expended to remove nucleon from the nucleus, from GENIE
 
-       float       E         = NaN; ///< True energy [GeV]
+       float       Enu       = NaN; ///< True probe energy [GeV]
        SRVector3D  vtx;             ///< Interaction vertex position in detector coord. [cm]
        SRVector3D  momentum;        ///< Neutrino three-momentum
        bool  isvtxcont = false;     ///< Is true vertex is within detector?  If not, might be a rock particle or cosmic
