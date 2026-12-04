@@ -7,12 +7,13 @@
 #define DUNEANAOBJ_SRRECOINTERACTION_H
 
 #include <limits>
+#include <vector>
 
 #include "duneanaobj/StandardRecord/SRDirectionBranch.h"
 #include "duneanaobj/StandardRecord/SREnums.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoEnergyBranch.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoHypothesisBranch.h"
-#include "duneanaobj/StandardRecord/SRRecoParticlesBranch.h"
+#include "duneanaobj/StandardRecord/SRRecoParticle.h"
 
 namespace caf
 {
@@ -61,8 +62,8 @@ namespace caf
       /// Available neutrino energy estimates and hadronic energy components.
       SRNeutrinoEnergyBranch Enu_estimates;
 
-      /// Collections of reconstructed particles
-      SRRecoParticlesBranch part;
+      /// Reconstructed particles belonging to this interaction
+      std::vector<SRRecoParticle> part;
 
       std::vector<std::size_t>    truth;              ///< Indices of SRTrueInteraction(s), if relevant (use this index in SRTruthBranch::nu to get them)
       std::vector<float>   truthOverlap;              ///< Fractional overlap between this reco interaction and each true interaction

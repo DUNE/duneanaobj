@@ -173,8 +173,8 @@ namespace caf
       };
 
     int ixn = -1;                                                               ///< Index of SRRecoInteraction in the SRInteractionBranch
-    SRRecoParticleCollectionType type = SRRecoParticleCollectionType::kUnknown; ///< Which of the SRRecoParticle collections in SRRecoParticlesBranch this particle lives in
-    int ipart = -1;                                                             ///< Index of SRRecoParticle in the specified SRRecoParticlesBranch collection of the SRRecoInteraction
+    SRRecoParticleCollectionType type = SRRecoParticleCollectionType::kUnknown; ///< Which collection of reconstructed interactions this particle belongs to
+    int ipart = -1;                                                             ///< Index of SRRecoParticle in SRRecoInteraction::part
 
     inline operator bool() const { return !(type == SRRecoParticleCollectionType::kUnknown || ixn < 0 || ipart < 0); }; ///< Returns true if this is a valid ID (i.e. not default/invalid values)
   };
