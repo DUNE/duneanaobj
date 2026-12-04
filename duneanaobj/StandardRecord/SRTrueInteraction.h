@@ -72,7 +72,7 @@ namespace caf
 
        float       Enu       = NaN; ///< True probe energy [GeV]
        SRVector3D  vtx;             ///< Interaction vertex position in detector coord. [cm]
-       SRVector3D  momentum;        ///< Neutrino three-momentum
+       SRVector3D  dir;             ///< True probe direction
        bool  isvtxcont = false;     ///< Is true vertex is within detector?  If not, might be a rock particle or cosmic
 
        float time         = NaN;    ///< True interaction time

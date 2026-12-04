@@ -85,6 +85,17 @@ namespace caf
     kPartEnergySum    = 8
   };
 
+  /// Method used for the selected reconstructed interaction direction.
+  /// These codes are persisted in CAFs; do not renumber existing values.
+  enum DirMethod : int
+  {
+    kUnknownDirMethod = 0,
+    kDirLngTrk        = 1, ///< SRDirectionBranch::lngtrk
+    kDirHeShw         = 2, ///< SRDirectionBranch::heshw
+    kDirCalo          = 3, ///< SRDirectionBranch::calo
+    kDirPartMomSum    = 4  ///< SRDirectionBranch::part_mom_sum
+  };
+
   /// \brief Neutrino interaction categories.
   /// Periodically synchronized to GENIE (last update: GENIE 3.04.00) to avoid confusion
   /// (but we don't want a GENIE dependency for the StandardRecord so we maintain our own copy here).

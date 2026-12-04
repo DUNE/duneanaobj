@@ -32,8 +32,15 @@ namespace caf
       /// Reconstructed time of the interaction (if any)
       float time = 0;
 
-      /// Hypotheses for this interaction's parent particle direction
-      SRDirectionBranch dir;
+      /// Selected parent particle direction; components are NaN if not set.
+      /// When set, this must equal the estimate identified by dir_method.
+      SRVector3D dir;
+
+      /// Method corresponding to dir; kUnknownDirMethod means no estimate was selected.
+      DirMethod dir_method = DirMethod::kUnknownDirMethod;
+
+      /// Available estimates of the parent particle direction.
+      SRDirectionBranch dir_estimates;
 
       /// Hypotheses for this interaction's neutrino identity
       SRNeutrinoHypothesisBranch nuhyp;
