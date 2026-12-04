@@ -25,7 +25,7 @@ namespace caf
       float E;    ///< Reconstructed energy [MeV] 
       int num_cells; ///< Total number of cells in the cluster
 
-      std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use SRTruthBranch::Particle() with these IDs to grab them)
+      std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use FindParticle with these IDs to grab them)
       std::vector<float>   truthOverlap;              ///< Fractional overlap between this shower and true particle
   };
 

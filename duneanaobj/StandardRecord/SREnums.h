@@ -134,15 +134,13 @@ namespace caf
   // ----------------------------------------------------------------------
   // now some enums that are used internally so one branch can easily refer to another
 
+  /// A truth-particle reference. Indices default to -1 (unset).
   class TrueParticleID
   {
     public:
-    
-      enum PartType { kUnknown, kPrimary, kPrimaryBeforeFSI, kSecondary };
 
-      int      ixn  = -1;       ///< Index of SRTrueInteraction in the SRTruthBranch
-      PartType type = kUnknown; ///< Which of the particle collections this particle lives in
-      int      part = -1;       ///< Index of SRTrueParticle in the SRTrueInteraction
+      int ixn  = -1; ///< Index of SRTrueInteraction in SRTruthBranch::nu
+      int part = -1; ///< Index of SRTrueParticle in SRTrueInteraction::part
   };
   
   class FlashMatch

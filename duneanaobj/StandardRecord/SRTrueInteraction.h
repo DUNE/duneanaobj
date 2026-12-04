@@ -114,12 +114,10 @@ namespace caf
        int        npim     = 0;    ///< number of (post-FSI) primary pi-
        int        npi0     = 0;    ///< number of (post-FSI) primary pi0
 
-       int                         nprim = 0;        ///< Number of primary particles (helps SRProxy)
-       std::vector<SRTrueParticle> prim;             ///< Primary p.  The lepton always comes first in this vector.
-       int                         nprefsi = 0;      ///< How many primary particles there were prior to FSI (helps SRProxy)
-       std::vector<SRTrueParticle> prefsi;           ///< Primary particles prior to FSI.
-       int                         nsec = 0;         ///< How many secondaries are in this vector? (helps SRProxy)
-       std::vector<SRTrueParticle> sec;              ///< Secondary particles.  Note that not *all* secondaries are kept, only those used in the reco branches
+       int                         npart = 0;        ///< Number of stored truth particles
+       /// Particles from all origins; not all secondaries are kept.
+       /// The lepton comes first among post-FSI primaries.
+       std::vector<SRTrueParticle> part;
 
        float                       xsec_cvwgt = NaN; ///<  Central value weight for cross section model
 

@@ -55,7 +55,7 @@ namespace caf
       float E = NaN;         ///< Track energy estimate in MeV
       double R = NaN;        ///< Curvature radius of track estimated in cm
 
-      std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use SRTruthBranch::Particle() with these IDs to grab them)
+      std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use FindParticle with these IDs to grab them)
       std::vector<float>   truthOverlap;              ///< Fractional overlap between this track and true particle
   };
 

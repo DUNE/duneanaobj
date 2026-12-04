@@ -25,6 +25,15 @@ namespace caf
       static constexpr float NaN = std::numeric_limits<float>::signaling_NaN();
 
     public:
+      /// Origin of the stored particle in the interaction; do not renumber these values.
+      enum ParticleOrigin {
+        kUnknown          = 0,
+        kPrimary          = 1, ///< Primary after final-state interactions
+        kPrimaryBeforeFSI = 2, ///< Primary before final-state interactions
+        kSecondary        = 3  ///< Secondary produced after the primary interaction
+      };
+
+      ParticleOrigin origin     = kUnknown; ///< Particle origin
       int       pdg             = 0;     ///< Particle
       int       G4ID            = -1;    ///< ID of the particle (taken from GEANT4 -- -1 if this particle is not propogated by G4)
 
@@ -40,7 +49,7 @@ namespace caf
       int parent               = -1;       ///< GEANT4 trackID of parent particle from this particle
       std::vector<unsigned int> daughters; ///< GEANT4 trackIDs of daughter particles from this particle
 
-      TrueParticleID parentID;                   ///< SR index reference to parent particle (ixn + type + part index); unset if primary or not found
+      TrueParticleID parentID;                   ///< SR index reference to parent particle; unset if primary or not found
       std::vector<TrueParticleID> daughtersID;   ///< SR index references to daughter particles
 
       /// @name GEANT4 process codes.

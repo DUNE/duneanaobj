@@ -33,7 +33,7 @@ namespace caf
       float initial_dEdx;    ///< dE/dx value at the shower start
       float conversionGap;   ///< Spatial distance between the photon creation and its conversion into e+e- pair [cm]
 
-      std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use SRTruthBranch::Particle() with these IDs to grab them)
+      std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use FindParticle with these IDs to grab them)
       std::vector<float>   truthOverlap;              ///< Fractional overlap between this shower and true particle
   };
 
