@@ -9,6 +9,7 @@
 #include <limits>
 
 #include "duneanaobj/StandardRecord/SREnums.h"
+#include "duneanaobj/StandardRecord/SRInteraction.h"
 #include "duneanaobj/StandardRecord/SRTrueParticle.h"
 #include "duneanaobj/StandardRecord/SRVector3D.h"
 
@@ -42,7 +43,7 @@ namespace caf
    };
 
    /// \brief True interaction of probe particle with detector.  Usually neutrinos, but occasionally cosmics etc.
-   class SRTrueInteraction
+   class SRTrueInteraction : public SRInteraction
    {
      private:
        // just to keep the typing under control below
@@ -58,7 +59,6 @@ namespace caf
        /// it's the tree for contained nus (<1e9) or rock/hall nus (>1e9)
        long int  genieIdx = -1;
 
-       int   pdg     = 0;         ///< PDG code of probe particle
        int   pdgorig = 0;         ///< Initial (unoscillated) PDG code of probe neutrino (may be different than `pdg` if this file is a 'swap' file)
 
        bool           iscc      = false;                          ///< CC (true) or NC/interference (false)
@@ -70,12 +70,8 @@ namespace caf
        int   hitnuc   = 0;
        float removalE = NaN;        ///< energy expended to remove nucleon from the nucleus, from GENIE
 
-       float       Enu       = NaN; ///< True probe energy [GeV]
-       SRVector3D  vtx;             ///< Interaction vertex position in detector coord. [cm]
-       SRVector3D  dir;             ///< True probe direction
        bool  isvtxcont = false;     ///< Is true vertex is within detector?  If not, might be a rock particle or cosmic
 
-       float time         = NaN;    ///< True interaction time
        float bjorkenX     = NaN;    ///< Bjorken x = (k-k')^2/(2*p.q) = Q^2/(2*Mnuc*q0) [Dimensionless]
        float inelasticity = NaN;    ///< Inelasticity y = (p.q) / (k.p) = q0 / Enu
        float Q2           = NaN;    ///< Invariant four-momentum transfer from lepton to nuclear system, Q^2 = -(nu - lep)^2

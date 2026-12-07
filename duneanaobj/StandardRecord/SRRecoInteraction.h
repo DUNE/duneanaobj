@@ -6,11 +6,11 @@
 #ifndef DUNEANAOBJ_SRRECOINTERACTION_H
 #define DUNEANAOBJ_SRRECOINTERACTION_H
 
-#include <limits>
 #include <vector>
 
 #include "duneanaobj/StandardRecord/SRDirectionBranch.h"
 #include "duneanaobj/StandardRecord/SREnums.h"
+#include "duneanaobj/StandardRecord/SRInteraction.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoEnergyBranch.h"
 #include "duneanaobj/StandardRecord/SRNeutrinoHypothesisBranch.h"
 #include "duneanaobj/StandardRecord/SRRecoParticle.h"
@@ -19,32 +19,16 @@ namespace caf
 {
 
   /// Top-level particle interaction.  (Usually neutrinos, but cosmics, etc. can live here too)
-  class SRRecoInteraction
+  class SRRecoInteraction : public SRInteraction
   {
-    private:
-      static constexpr float NaN = std::numeric_limits<float>::signaling_NaN();
-
     public:
       long int id = -1;
 
-      /// Reconstructed vertex location (if any)
-      SRVector3D vtx;
-
-      /// Reconstructed time of the interaction (if any)
-      float time = NaN;
-
-      /// Selected parent particle direction; components are NaN if not set.
-      /// When set, this must equal the estimate identified by dir_method.
-      SRVector3D dir;
-
-      /// Method corresponding to dir; kUnknownDirMethod means no estimate was selected.
+      /// Method corresponding to dir; when set, dir must equal the selected estimate.
       DirMethod dir_method = DirMethod::kUnknownDirMethod;
 
       /// Available estimates of the parent particle direction.
       SRDirectionBranch dir_estimates;
-
-      /// Selected probe PDG code, or 0 if no estimate was selected.
-      int pdg = 0;
 
       /// Method corresponding to pdg; kUnknownPdgMethod means no estimate was selected.
       PdgMethod pdg_method = PdgMethod::kUnknownPdgMethod;
@@ -52,11 +36,7 @@ namespace caf
       /// Available neutrino identity and other classification scores.
       SRNeutrinoHypothesisBranch pdg_estimates;
 
-      /// Selected neutrino energy [GeV], or NaN if no estimate was selected.
-      /// When set, this must equal the estimate identified by Enu_method.
-      float Enu = NaN;
-
-      /// Method corresponding to Enu; kUnknownEnuMethod means no estimate was selected.
+      /// Method corresponding to Enu; when set, Enu must equal the selected estimate.
       EnuMethod Enu_method = EnuMethod::kUnknownEnuMethod;
 
       /// Available neutrino energy estimates and hadronic energy components.

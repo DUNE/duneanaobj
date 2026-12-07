@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "duneanaobj/StandardRecord/SREnums.h"
+#include "duneanaobj/StandardRecord/SRParticle.h"
 #include "duneanaobj/StandardRecord/SRVector3D.h"
 
 namespace caf
@@ -18,7 +19,9 @@ namespace caf
   /// True particle in the particle record.
   /// (Most particles we store come straight from GENIE (so-called "primaries"),
   ///  but occasionally we want info about other intermediaries as well)
-  class SRTrueParticle
+  /// The shared E, p and start fields describe the particle at its generation point;
+  /// end is its decay, interaction or stopping position.
+  class SRTrueParticle : public SRParticle
   {
     private:
       // just to keep the typing under control below
@@ -33,9 +36,7 @@ namespace caf
         kSecondary        = 3  ///< Secondary produced after the primary interaction
       };
 
-      ParticleOrigin origin     = kUnknown; ///< Particle origin
-      bool      primary         = false; ///< Is this particle primary? Populate consistently with origin.
-      int       pdg             = 0;     ///< Particle
+      ParticleOrigin origin     = kUnknown; ///< Particle origin; populate primary consistently
       int       G4ID            = -1;    ///< ID of the particle (taken from GEANT4 -- -1 if this particle is not propogated by G4)
 
       long int  interaction_id  = -1;    ///< True interaction ID (edep-sim 'vertexID' for ND, or GENIe record number for FD) of the source of this particle
@@ -43,16 +44,8 @@ namespace caf
 
       int primary_parent = -1; ///< Index of the primary ancestor in the same interaction's part collection; -1 if unset
 
-      float           E = NaN;          ///< Total energy at generation point [GeV]
-      SRVector3D      p;                ///< Momentum at generation point [GeV/c]
-      SRVector3D      start;            ///< Particle generation position [cm]
-      SRVector3D      end;              ///< Particle end position (decay, interaction, stop) [cm]
-
       int parentG4ID = -1;                    ///< GEANT4 trackID of the parent particle
       std::vector<unsigned int> childrenG4ID; ///< GEANT4 trackIDs of child particles
-
-      int parent = -1;                    ///< Index of parent in the same interaction's part collection; -1 if not stored
-      std::vector<unsigned int> children; ///< Indices of children in the same interaction's part collection
 
       /// @name GEANT4 process codes.
       ///   The "process" codes are defined here: https://geant4.kek.jp/Reference/11.1.1/G4ProcessType_8hh_source.html

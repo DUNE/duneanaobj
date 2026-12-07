@@ -9,6 +9,7 @@
 
 #include "duneanaobj/StandardRecord/SREnums.h"
 #include "duneanaobj/StandardRecord/SRLorentzVector.h"
+#include "duneanaobj/StandardRecord/SRParticle.h"
 #include "duneanaobj/StandardRecord/SRVector3D.h"
 
 namespace caf
@@ -16,7 +17,7 @@ namespace caf
   class SRRecoObjBase;
 
   /// \brief Reconstructed particle candidate
-  class SRRecoParticle
+  class SRRecoParticle : public SRParticle
   {
     private:
       // make the uses of it below more readable
@@ -25,19 +26,11 @@ namespace caf
     public:
       static constexpr int kPdgHadronicBlob = 2000000002;   ///< Special PDG code used for a "hadronic blob" (usu. calorimetrically reconstructed), borrowed from GENIE
       
-      bool        primary  = false;                   ///< Is this reco particle a "primary" one (i.e. emanates directly from the reconstructed vertex)?
-
-      int         pdg      = 0;                       ///< PDG code inferred for this particle.
       int         tgtA     = 0;                       ///< Atomic number of nucleus this particle was reconstructed in (useful for, e.g., SAND)
 
       float       score    = NaN;                     ///< PID score for this particle, if relevant
 
-      float       E        = NaN;                     ///< Reconstructed energy for this particle [GeV] **n.b.: total energy including mass** 
       PartEMethod E_method = PartEMethod::kUnknownMethod;   ///< Method used to determine energy for the particle
-      SRVector3D  p;                                  ///< Reconstructed momentum for this particle
-
-      SRVector3D  start;                              ///< Reconstructed start point of this particle [cm]
-      SRVector3D  end;                                ///< Reconstructed end point of this particle, if that makes sense [cm]
 
       // todo: would we prefer some kind of "extents" thing so that we can make a decision about containment later?
       //       or should this be the responsibility of the reco module?  (what about stuff that crosses detector boundaries?...)
@@ -45,9 +38,6 @@ namespace caf
       float       walldist = NaN;                     ///< Closest distance to a detector wall [cm]
 
       RecoObjType origRecoObjType = RecoObjType::kUnknownRecoObj;  ///< Is this a track or a shower?
-
-      int parent = -1;                                ///< Index of parent SRRecoParticle in the same branch, defaults to -1 if no parent
-      std::vector<unsigned int> children;              ///< Indices of child SRRecoParticles in the same branch
 
       std::vector<TrueParticleID> truth;              ///< Associated SRTrueParticle(s), if relevant (use FindParticle with these IDs to grab them)
       std::vector<float>   truthOverlap;              ///< Fractional overlap between this reco particle and true particle
